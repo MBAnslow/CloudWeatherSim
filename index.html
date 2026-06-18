@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cloud Weather Sim</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+          "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/",
+          "js-yaml": "https://esm.sh/js-yaml@4.1.0"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <div id="app">
+      <aside id="lights-panel">
+        <header>
+          <h2>Lights</h2>
+          <p class="lights-hint">
+            Colour, intensity, radius and dropoff for each light. Edits ride on
+            top of the scripted breath/storm behaviour.
+          </p>
+        </header>
+        <div id="lights-list"></div>
+      </aside>
+
+      <div id="stage">
+        <canvas id="scene"></canvas>
+
+        <div id="phase-hud">
+          <div id="phase-name">Entry</div>
+          <div id="phase-desc">Settle in. Watch your cloud begin to breathe.</div>
+          <div id="phase-controls">
+            <button id="phase-prev" title="Previous phase">&#9664;</button>
+            <button id="phase-next" title="Next phase">&#9654;</button>
+            <button id="phase-auto" title="Auto-advance phases">Auto</button>
+          </div>
+        </div>
+
+        <div id="hint">Drag to orbit &middot; scroll to zoom</div>
+
+        <div id="storm-progress" class="bottom-progress">
+          <div class="bp-head">
+            <span class="bp-title">Storm calming</span>
+            <span id="storm-pct" class="bp-pct">0%</span>
+          </div>
+          <div class="bp-track">
+            <div id="storm-fill" class="bp-fill bp-fill--calm"></div>
+          </div>
+          <div class="bp-hint">
+            Breathe together to calm the storm &middot; drifting apart stirs it up
+          </div>
+        </div>
+
+        <div id="daylight-progress" class="bottom-progress">
+          <div class="bp-head">
+            <span class="bp-title">Daylight</span>
+            <span id="daylight-pct" class="bp-pct">0%</span>
+          </div>
+          <div class="bp-track">
+            <div id="daylight-fill" class="bp-fill bp-fill--day"></div>
+          </div>
+          <div class="bp-hint">
+            Breathe together to raise the sun &middot; drifting apart lets it sink
+          </div>
+        </div>
+      </div>
+
+      <aside id="panel">
+        <header>
+          <h1>Breathing</h1>
+          <div id="sync-meter">
+            <div id="sync-label">room synchrony</div>
+            <div id="sync-bar"><div id="sync-fill"></div></div>
+            <div id="sync-value">0%</div>
+          </div>
+          <div id="sync-readout">
+            <canvas id="sync-ring" width="120" height="120"></canvas>
+            <p id="sync-explain">
+              Synchrony measures how tightly the breathing phases cluster.
+              Each dot is a person; the arrow is the combined rhythm. Untick
+              <em>counts</em> to drop someone out of the calculation.
+            </p>
+          </div>
+        </header>
+        <section id="storm-section">
+          <h2>Lightning storm</h2>
+          <div id="storm-controls"></div>
+        </section>
+        <div id="lanes"></div>
+        <footer>
+          <p>Drag a lane left/right to shift that person's phase.</p>
+        </footer>
+      </aside>
+    </div>
+
+    <script type="module" src="src/main.js"></script>
+  </body>
+</html>

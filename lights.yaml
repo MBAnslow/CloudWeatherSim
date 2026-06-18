@@ -1,0 +1,30 @@
+moon:
+  color: '#c2d4ff'
+  gain: 1.1
+  distance: 18
+  decay: 0.85
+  emission: 0.67
+night:
+  color: '#002885'
+  gain: 2.35
+  distance: 26
+  decay: 0.85
+sun:
+  color: '#fff6ec'
+  gain: 1
+  distance: 80
+  decay: 0
+flash:
+  color: '#cfe2ff'
+  gain: 1
+  distance: 40
+  decay: 1
+fork:
+  color: '#dceaff'
+  gain: 1
+  distance: 18
+  decay: 1.5
+bulbs:
+  gain: 1
+  distance: 12
+  decay: 1.3
